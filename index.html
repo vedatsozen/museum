@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Müze Takı Deneyimi</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Glide.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/css/glide.core.min.css">
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body, .font-sans { font-family: 'Poppins', sans-serif !important; }
+  </style>
+</head>
+<body class="m-0 p-0 overflow-hidden bg-gray-900 font-sans">
+  <!-- p5.js canvas burada olacak -->
+  <div id="ui-container" class="absolute inset-0 w-screen h-screen pointer-events-none z-10">
+    <div class="glide w-full flex justify-center items-end absolute bottom-10 left-0 pointer-events-auto">
+      <div class="glide__track w-full max-w-xl" data-glide-el="track">
+        <ul class="glide__slides">
+          <li class="glide__slide">
+            <div class="glass flex flex-col items-center rounded-2xl px-8 py-6 text-white min-w-[320px] max-w-[90vw]">
+              <img src="imgs/bracelet.png" alt="Yılanlı Bilezik" class="w-48 h-48 object-contain mx-auto mb-4 rounded-xl shadow-lg border border-white/20 bg-white/10" />
+              <h2 class="text-2xl font-bold mb-2">Roman Snake Bracelet</h2>
+              <div class="text-base mb-4">This ancient Roman bracelet, shaped like a snake, was a symbol of power and eternity. Crafted from precious metal, it was worn by influential figures to display status and protection. The snake motif represented wisdom and everlasting life in Roman culture.</div>
+              <button onclick="window.deneyimleBilezik && window.deneyimleBilezik()" class="pointer-events-auto px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow transition">Try this jewelry on you</button>
+            </div>
+          </li>
+          <li class="glide__slide">
+              <div class="glass flex flex-col items-center rounded-2xl px-8 py-6 text-white min-w-[320px] max-w-[90vw] bg-transparent shadow-none">
+              <img src="imgs/necklace.png" alt="Hellenistik Kolye" class="w-48 h-48 object-contain mx-auto mb-4 rounded-xl shadow-lg border border-white/20 bg-white/10" />
+              <h2 class="text-2xl font-bold mb-2">Hellenistic Necklace</h2>
+              <div class="text-base mb-4">This Hellenistic necklace is a masterpiece of ancient goldsmithing. Its intricate design symbolizes wealth and artistic achievement in the ancient world.</div>
+              <button onclick="window.deneyimleKolye && window.deneyimleKolye()" class="pointer-events-auto px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow transition">Try this jewelry on you</button>
+            </div>
+          </li>
+          <li class="glide__slide">
+              <div class="glass flex flex-col items-center rounded-2xl px-8 py-6 text-white min-w-[320px] max-w-[90vw] bg-transparent shadow-none">
+              <img src="imgs/earrings.png" alt="Roma Küpe" class="w-48 h-48 object-contain mx-auto mb-4 rounded-xl shadow-lg border border-white/20 bg-white/10" />
+              <h2 class="text-2xl font-bold mb-2">Roman Earrings</h2>
+              <div class="text-base mb-4">These Roman earrings were worn by noble women. Their golden shine reflected both status and elegance in Roman society.</div>
+              <button onclick="window.deneyimleKupe && window.deneyimleKupe()" class="pointer-events-auto px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow transition">Try this jewelry on you</button>
+            </div>
+          </li>
+          <li class="glide__slide">
+              <div class="glass flex flex-col items-center rounded-2xl px-8 py-6 text-white min-w-[320px] max-w-[90vw] bg-transparent shadow-none">
+              <img src="imgs/diadem.png" alt="Diadem" class="w-48 h-48 object-contain mx-auto mb-4 rounded-xl shadow-lg border border-white/20 bg-white/10" />
+              <h2 class="text-2xl font-bold mb-2">Roman Diadem (Crown)</h2>
+              <div class="text-base mb-4">This diadem, or crown, was worn by royalty and high-ranking officials. It symbolized honor, leadership, and divine right in the Roman Empire.</div>
+              <button onclick="window.deneyimleTac && window.deneyimleTac()" class="pointer-events-auto px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow transition">Try this jewelry on you</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="glide__arrows fixed left-0 right-0 flex justify-between items-center px-2 top-1/2 -translate-y-1/2 z-30 pointer-events-none" data-glide-el="controls" style="height:0;">
+        <button class="glide__arrow glide__arrow--left bg-white/80 text-gray-700 text-3xl rounded-full w-14 h-14 flex items-center justify-center shadow hover:bg-white transition-transform duration-150 active:scale-90 pointer-events-auto" data-glide-dir="<" style="top:50%;transform:translateY(-50%);position:fixed;left:2rem;z-index:40;">
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' class='w-8 h-8'><path d='M32 12L16 24L32 36' stroke='currentColor' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>
+        </button>
+        <button class="glide__arrow glide__arrow--right bg-white/80 text-gray-700 text-3xl rounded-full w-14 h-14 flex items-center justify-center shadow hover:bg-white transition-transform duration-150 active:scale-90 pointer-events-auto" data-glide-dir=">" style="top:50%;transform:translateY(-50%);position:fixed;right:2rem;z-index:40;">
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' class='w-8 h-8'><path d='M16 12L32 24L16 36' stroke='currentColor' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>
+        </button>
+      </div>
+    </div>
+    <button id="btn-foto" class="glass absolute bottom-10 right-10 text-3xl border-2 border-white text-white bg-black/20 rounded-full w-20 h-20 flex items-center justify-center pointer-events-auto shadow-lg">📸</button>
+    <div id="qr-modal" class="glass hidden fixed inset-0 flex flex-col items-center justify-center z-20 bg-black/70 backdrop-blur-md">
+      <div class="text-2xl mb-5">Anı Mührün Hazır!</div>
+      <img src="qr.png" alt="QR Kod" class="w-44 h-44 mb-5">
+      <button id="btn-kapat" class="glass text-lg px-6 py-2 rounded-xl bg-white/10 border border-white/20 text-white">Kapat</button>
+    </div>
+  </div>
+  <!-- Glide.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      new Glide('.glide', {
+        type: 'carousel',
+        startAt: 0,
+        perView: 1,
+        gap: 0
+      }).mount();
+    });
+  </script>
+  <script src="sketch.js"></script>
+</body>
+</html>
